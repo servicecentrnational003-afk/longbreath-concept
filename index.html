@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Longbreath, blow your own glass vase online. We make it in Brooklyn</title>
+<meta name="description" content="Hold a button or blow into your microphone and shape real-time molten glass. Let it cool, see it on your windowsill, order it. A concept site by SFX Studio.">
+<meta property="og:title" content="Your breath, in glass">
+<meta property="og:description" content="Blow a glass vase in your browser, with your real breath if you like. Watch it cool and see it at home.">
+<meta property="og:image" content="https://servicecentrnational003-afk.github.io/longbreath-concept/promo/cover.jpg">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#120c0b">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Hanken+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="hot">
+<a class="skip" href="#shop">Skip the glass</a>
+<header class="bar"><a class="name" href="#top">Longbreath</a><nav aria-label="Main"><a href="#shop">How we make it</a><a href="#class">Classes</a><a class="cta" href="#order">Order</a></nav></header>
+<main>
+<div class="run" id="top">
+  <div class="stage" id="stage">
+    <canvas id="cv" tabindex="0" role="img" aria-label="A piece of glass on a blowpipe. Use the buttons below to blow and cool it. With the arrow keys, up and down choose a height, left and right squeeze or widen. Once the glass is cold, left and right move the vase, up and down pick up another one."></canvas>
+    <img id="still" src="img/shelf.jpg" alt="Hand-blown vases on a shelf by a factory window" hidden>
+    <h1 class="vh">Your breath, in glass</h1>
+    <section class="hud" id="hud" aria-label="Blow a vase">
+      <p class="say" id="say" aria-live="polite">Longbreath is a glass studio in Red Hook, Brooklyn. Blow a vase here and we make it there.</p>
+      <div class="blowbox"><button class="blow" id="blow" type="button"><span id="blowt">Hold to blow</span></button><button class="txt" id="mic" type="button" aria-pressed="false">Use my real breath</button></div>
+      <div class="kit" id="kit" hidden>
+        <div class="row" role="radiogroup" aria-label="Colour" id="colours"></div>
+        <div class="row" role="radiogroup" aria-label="Surface" id="ribs"></div>
+        <div class="row"><button class="btn" id="fire" type="button">Back in the fire</button><button class="btn pri" id="cool" type="button">Let it cool</button></div>
+      </div>
+      <div class="kit" id="after" hidden>
+        <p class="spec" id="spec"></p>
+        <div class="row" role="radiogroup" aria-label="Change the colour" id="recolour"></div>
+        <div class="row"><a class="btn pri" href="#home">See it at home</a><button class="btn" id="save" type="button">Save picture</button><button class="btn" id="again" type="button">Blow another</button></div>
+      </div>
+    </section>
+    <section class="rooms" id="rooms" aria-label="See it at home" inert>
+      <h2>Now see it at home</h2>
+      <div class="row" role="radiogroup" aria-label="Room" id="roomb"></div>
+      <p>Drag the vase along. The room bends through it.</p>
+    </section>
+    <label class="snd"><input type="checkbox" id="sound"> Sound</label>
+  </div>
+  <span id="home" class="anchor"></span>
+</div>
+
+<section class="shop" id="shop">
+  <figure class="full"><img src="img/maker.jpg" width="2000" height="1116" loading="lazy" alt="A glassblower with a blue bandana blows into a long steel pipe with a glowing bubble at its end"></figure>
+  <h2>Then Ines blows it again, for real</h2>
+  <div class="steps">
+    <div><h3>She reads your shape</h3><p>Your vase arrives as a full-size drawing. Ines Marek pins it over the bench and works by eye.</p></div>
+    <div><h3>2,100°F, about 40 minutes</h3><p>The glass comes out of the furnace like honey. She turns it the whole time, or it falls off the pipe.</p></div>
+    <div><h3>One night to cool</h3><p>It goes into a 900°F oven that cools down slowly until morning. Rush it and the vase cracks.</p></div>
+  </div>
+  <figure class="jacks"><img src="img/jacks.jpg" width="1600" height="893" loading="lazy" alt="Hands shape glowing orange glass with steel jacks on a wooden bench"><figcaption>Yours will be a little different from the screen, up to half an inch. Two breaths are never the same.</figcaption></figure>
+</section>
+
+<section class="ours" id="ours">
+  <h2>Start from one of ours</h2>
+  <p>Press a shape. It goes back on the pipe, hot, and you take it from there.</p>
+  <div class="shapes" id="shapes"></div>
+  <img src="img/shelf.jpg" width="2000" height="1116" loading="lazy" alt="Eleven coloured vases on a steel shelf in front of a factory window">
+</section>
+
+<section class="class" id="class">
+  <img src="img/class.jpg" width="1800" height="1005" loading="lazy" alt="A man laughs as he tries a blowpipe for the first time, with his teacher kneeling in front of him">
+  <div><h2>Or come and blow it yourself</h2><p>Two hours, three people at most, one vase each. We lend you the glasses and the nerve. Wear cotton and closed shoes.</p><p class="big">$190 a person</p><div class="row" role="radiogroup" aria-label="Class date" id="dates"></div><p class="got" id="got" aria-live="polite"></p></div>
+</section>
+
+<section class="order" id="order">
+  <h2>Order this vase</h2>
+  <div class="draw"><svg id="plan" viewBox="0 0 520 560" role="img" aria-label="Drawing of your vase with its size"></svg></div>
+  <form id="form" novalidate>
+    <dl id="sum"></dl>
+    <label for="nm">Your name<input id="nm" name="name" autocomplete="name" required></label>
+    <label for="em">Email<input id="em" name="email" type="email" autocomplete="email" required></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn pri" type="submit">Order it</button>
+    <button class="btn" type="button" id="link">Copy a link to this vase</button>
+    <p class="got" id="done" aria-live="polite"></p>
+  </form>
+</section>
+</main>
+<footer><p>Longbreath is a fictional studio and this is a concept site by <a href="https://www.fiverr.com/sfx501">SFX Studio</a>. The glass is drawn live in your browser. The photos are made with AI. Prices are samples and the forms send nothing.</p></footer>
+<script src="js/glass.js"></script><script src="js/sound.js"></script><script src="js/main.js"></script>
+</body>
+</html>
